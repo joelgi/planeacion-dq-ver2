@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liquidación AEEP – Municipio de Dosquebradas</title>
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f0f2f5;
+      color: #222;
+      font-size: 14px;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: #fff;
+      color: #222;
+      padding: 12px 32px 0 32px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.15);
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+    }
+    .header-secretaria {
+      font-size: 15px;
+      font-weight: 900;
+      color: #222;
+      letter-spacing: .3px;
+    }
+    .header-logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .header-logo-img {
+      height: 46px;
+      width: auto;
+      display: block;
+    }
+    .header-bar {
+      display: flex;
+      height: 8px;
+    }
+    .header-bar-green { background: #00913f; flex: 1; }
+    .header-bar-yellow { background: #f5c000; flex: 0 0 120px; }
+
+    /* ===== LAYOUT ===== */
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      padding: 20px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    @media (max-width: 1000px) {
+      .container { grid-template-columns: 1fr; }
+    }
+
+    /* ===== CARD ===== */
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.08);
+    }
+    .card-header {
+      background: #003f7d;
+      color: #fff;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      display: flex; align-items: center; gap: 8px;
+      border-radius: 10px 10px 0 0;
+    }
+    .card-header .icon { font-size: 16px; }
+    .card-body { padding: 20px; border-radius: 0 0 10px 10px; }
+
+    /* ===== INTRO / BIENVENIDA ===== */
+    .intro-box {
+      background: #e8f0fb;
+      border: 1px solid #cfe0f5;
+      border-left: 4px solid #005cbf;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: #333;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .intro-box strong { color: #003f7d; }
+
+    /* ===== TOOLTIPS DE AYUDA (ⓘ) ===== */
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      margin-left: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #005cbf;
+      text-decoration: none;
+      background: #eaf1fc;
+      border: 1px solid #cfe0f5;
+      border-radius: 20px;
+      padding: 2px 9px;
+      vertical-align: middle;
+      text-transform: none;
+      letter-spacing: normal;
+    }
+    .map-link:hover { background: #dbe8fa; text-decoration: underline; }
+
+    .info-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      min-width: 15px;
+      border-radius: 50%;
+      background: #005cbf;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      margin-left: 5px;
+      cursor: help;
+      position: relative;
+      vertical-align: middle;
+      text-transform: none;
+      letter-spacing: normal;
+    }
+    .info-icon .tooltip-box {
+      visibility: hidden;
+      opacity: 0;
+      position: absolute;
+      bottom: 135%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #003f7d;
+      color: #fff;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 400;
+      line-height: 1.45;
+      width: 240px;
+      box-shadow: 0 4px 14px rgba(0,0,0,.3);
+      z-index: 100;
+      transition: opacity .15s ease, visibility .15s ease;
+      pointer-events: none;
+    }
+    .info-icon .tooltip-box::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 6px;
+      border-style: solid;
+      border-color: #003f7d transparent transparent transparent;
+    }
+    .info-icon:hover .tooltip-box,
+    .info-icon:focus .tooltip-box,
+    .info-icon:focus-within .tooltip-box {
+      visibility: visible;
+      opacity: 1;
+    }
+    @media (max-width: 1000px) {
+      .info-icon .tooltip-box { width: 190px; left: auto; right: -10px; transform: none; }
+      .info-icon .tooltip-box::after { left: auto; right: 16px; }
+    }
+
+    /* ===== FORM ===== */
+    .section-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #005cbf;
+      letter-spacing: .8px;
+      border-bottom: 2px solid #e0e8f5;
+      padding-bottom: 6px;
+      margin: 18px 0 12px;
+    }
+    .section-title:first-child { margin-top: 0; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 16px;
+    }
+    .form-grid .full { grid-column: 1 / -1; }
+    .form-grid .align-row {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 16px;
+      align-items: end;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #444;
+    }
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1.5px solid #ccd6e8;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #222;
+      background: #fff;
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+    }
+    input:focus, select:focus {
+      border-color: #005cbf;
+      box-shadow: 0 0 0 3px rgba(0,92,191,.12);
+    }
+    select { cursor: pointer; }
+
+    .radio-group {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 8px 0;
+    }
+    .radio-group label {
+      flex-direction: row;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    input[type="radio"] { accent-color: #005cbf; width: 16px; height: 16px; }
+
+    .note {
+      font-size: 11px;
+      color: #888;
+      font-style: italic;
+      margin-top: 2px;
+    }
+
+    .btn-calcular {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      background: linear-gradient(135deg, #005cbf, #003f7d);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: .5px;
+      transition: opacity .2s, transform .1s;
+    }
+    .btn-calcular:hover { opacity: .9; transform: translateY(-1px); }
+    .btn-calcular:active { transform: translateY(0); }
+
+    .btn-nueva {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      background: #fff;
+      color: #003f7d;
+      border: 1.5px solid #005cbf;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: .3px;
+      transition: background .2s;
+    }
+    .btn-nueva:hover { background: #eaf1fc; }
+
+    /* ===== LIQUIDACIÓN ===== */
+    .liq-section {
+      margin-bottom: 16px;
+    }
+    .liq-section-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      color: #003f7d;
+      background: #e8f0fb;
+      padding: 6px 12px;
+      border-left: 4px solid #005cbf;
+      margin-bottom: 2px;
+    }
+
+    .liq-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .liq-table tr:nth-child(even) { background: #f8faff; }
+    .liq-table td {
+      padding: 6px 12px;
+      font-size: 13px;
+      border-bottom: 1px solid #edf0f7;
+    }
+    .liq-table td:first-child {
+      color: #555;
+      width: 55%;
+    }
+    .liq-table td:last-child {
+      text-align: right;
+      font-weight: 600;
+      color: #222;
+      font-variant-numeric: tabular-nums;
+    }
+    .liq-table td.abbr {
+      font-size: 11px;
+      color: #888;
+      font-style: italic;
+      width: 12%;
+      text-align: center;
+    }
+
+    .liq-highlight {
+      background: #003f7d !important;
+      color: #fff;
+    }
+    .liq-highlight td { color: #fff !important; border-bottom-color: #005cbf !important; }
+    .liq-highlight td:last-child { font-size: 15px; }
+
+    .liq-subtotal {
+      background: #e0eaf8 !important;
+    }
+    .liq-subtotal td { color: #003f7d !important; font-weight: 700 !important; }
+
+    .liq-discount td:last-child { color: #c0392b !important; }
+
+    .liq-total {
+      background: linear-gradient(135deg, #00913f, #007832) !important;
+    }
+    .liq-total td { color: #fff !important; border-bottom: none !important; }
+    .liq-total td:last-child { font-size: 16px; font-weight: 900; }
+
+    /* ===== Watermark placeholder ===== */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #aaa;
+    }
+    .empty-state .big-icon { font-size: 48px; margin-bottom: 12px; }
+    .empty-state p { font-size: 14px; }
+
+    /* ===== Info chips ===== */
+    .chip {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .chip-blue { background: #e0eaf8; color: #003f7d; }
+    .chip-green { background: #d4f4e2; color: #007832; }
+    .chip-red { background: #fde8e8; color: #c0392b; }
+
+    /* ===== Print ===== */
+    .btn-print {
+      display: none;
+      margin-top: 16px;
+      width: 100%;
+      padding: 10px;
+      background: #f0f2f5;
+      border: 1.5px solid #ccd6e8;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #444;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: #e0e8f5; }
+    #resultado:not(.empty) + .btn-print { display: block; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #fff;
+      border-top: 1px solid #e0e0e0;
+      margin-top: 24px;
+    }
+    .footer-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 32px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .footer-address {
+      font-size: 11px;
+      color: #444;
+      line-height: 1.6;
+    }
+    .footer-version {
+      font-size: 11px;
+      color: #444;
+      text-align: center;
+      line-height: 1.6;
+    }
+    .footer-social {
+      font-size: 11px;
+      color: #444;
+      text-align: right;
+      line-height: 1.6;
+    }
+    .footer-social-icons {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+    .footer-bar {
+      display: flex;
+      height: 8px;
+    }
+    .footer-bar-green { background: #00913f; flex: 1; }
+    .footer-bar-yellow { background: #f5c000; flex: 0 0 120px; }
+
+    /* ===== Aviso de validez / marca de agua (última hoja de impresión) ===== */
+    .firma-watermark {
+      margin-top: 26px;
+      padding: 18px 14px;
+      text-align: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: #c0392b;
+      border: 2px dashed #c0392b;
+      border-radius: 8px;
+      letter-spacing: .3px;
+      line-height: 1.4;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    @media print {
+      body { background: #fff; font-size: 12px; }
+      header { box-shadow: none; }
+      footer { margin-top: 12px; }
+      .container { grid-template-columns: 1fr; padding: 0; gap: 0; }
+      .card:first-child { display: none; }
+      .btn-calcular, .btn-print, .btn-nueva { display: none !important; }
+      .card { box-shadow: none; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <div class="header-secretaria">SECRETARÍA DE PLANEACIÓN</div>
+      <div style="font-size:13px;color:#555;margin-top:4px;">
+        Sistema de Liquidación – Aprovechamiento del Espacio Público · Vigencia 2026
+      </div>
+    </div>
+    <div class="header-logo">
+      <img class="header-logo-img" src="data:image/png;base64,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" alt="Logo Municipio de Dosquebradas" />
+    </div>
+  </div>
+  <div class="header-bar">
+    <div class="header-bar-green"></div>
+    <div class="header-bar-yellow"></div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- ===== FORMULARIO ===== -->
+  <div class="card">
+    <div class="card-header"><span class="icon">📋</span> Datos de la Solicitud</div>
+    <div class="card-body">
+      <form id="mainForm" onsubmit="return false;">
+
+      <div class="intro-box">
+        Bienvenido al <strong>Sistema de Liquidación del Aprovechamiento Económico del Espacio Público (AEEP)</strong>.
+        Este aplicativo le permitirá estimar el valor de la retribución económica correspondiente al uso temporal del
+        espacio público en el municipio de Dosquebradas. Antes de iniciar, tenga a la mano la información de su
+        establecimiento o actividad, como la dirección, el área que ocupará (en metros cuadrados), las fechas del
+        aprovechamiento y la actividad económica registrada en el RUT. Si tiene dudas sobre algún dato, utilice los
+        íconos de ayuda (<strong>ⓘ</strong>) ubicados junto a cada campo.
+      </div>
+
+      <!-- Solicitante -->
+      <div class="section-title">Información del Solicitante</div>
+      <div class="form-grid">
+        <label class="full">Nombre / Razón Social
+          <input type="text" id="nombreSolicitante" placeholder="Nombre del solicitante" />
+        </label>
+        <label>Tipo de Identificación
+          <select id="tipoId">
+            <option value="CC">Cédula de Ciudadanía (CC)</option>
+            <option value="NIT">NIT</option>
+            <option value="CE">Cédula de Extranjería (CE)</option>
+            <option value="PAS">Pasaporte</option>
+          </select>
+        </label>
+        <label>Número de Identificación
+          <input type="text" id="numId" placeholder="Ej: 1234567890" />
+        </label>
+        <label>Nombre del Establecimiento
+          <input type="text" id="nombreEstablec" placeholder="Nombre comercial" />
+        </label>
+        <label>Placa / Matrícula
+          <input type="text" id="placa" placeholder="Ej: 2025-001" />
+        </label>
+        <label>Dirección
+          <input type="text" id="direccion" placeholder="Dirección del establecimiento" />
+        </label>
+        <label>Barrio
+          <input type="text" id="barrio" placeholder="Barrio" />
+        </label>
+      </div>
+
+      <!-- Solicitud -->
+      <div class="section-title">Datos de la Solicitud</div>
+      <div class="form-grid">
+        <label>N° Solicitud
+          <input type="text" id="numSolicitud" placeholder="Ej: AEEP-2026-001" />
+        </label>
+        <label>Fecha de Registro
+          <input type="date" id="fechaRegistro" />
+        </label>
+      </div>
+
+      <!-- Parámetros de Cálculo -->
+      <div class="section-title">Parámetros de Cálculo</div>
+      <div class="form-grid">
+
+        <div class="align-row">
+        <label>Zona Homogénea Geoeconómica (ZHG)
+          <span class="info-icon" tabindex="0">ⓘ<span class="tooltip-box">Es el valor del suelo de la zona del municipio donde se encuentra ubicado el establecimiento o el espacio que desea utilizar. Si no conoce la zona, puede consultarla en el mapa disponible o solicitar orientación a la Secretaría de Planeación.</span></span>
+          <a href="https://www.dosquebradas.gov.co/web/dosquebradas/ciudad/plan-de-ordenamiento-territorial/documentos-descargables/send/318-mapas-tematicos/2002-homogeneas" target="_blank" rel="noopener noreferrer" class="map-link">🗺️ Mapa Zonas Homogéneas</a>
+          <select id="zona" onchange="onZonaChange()">
+            <option value="">— Seleccione zona —</option>
+          </select>
+        </label>
+        <label>Valor ZHG ($/m²)
+          <input type="text" id="valorZona" readonly style="background:#f0f4ff;font-weight:700;color:#003f7d;" />
+        </label>
+        </div>
+        <label>Costo de Reposición y Mantenimiento (CORM)
+          <span class="info-icon" tabindex="0">ⓘ<span class="tooltip-box">Es un valor fijo, establecido por el Decreto, que se suma al Valor de la Zona Homogénea Geoeconómica (VZHFG) para obtener la Base de Liquidación (BS). Se actualiza anualmente según el IPC.</span></span>
+          <input type="text" id="valorCorm" readonly style="background:#f0f4ff;font-weight:700;color:#003f7d;" />
+        </label>
+
+        <label class="full">Modalidad de Gestión Espacial
+          <span class="info-icon" tabindex="0">ⓘ<span class="tooltip-box">Corresponde a la forma como utilizará el espacio público, de acuerdo con la actividad que se pretende desarrollar.</span></span>
+          <select id="modalidad" onchange="onModalidadChange()">
+            <option value="">— Seleccione modalidad —</option>
+            <option value="Extensión comercial">Extensión comercial</option>
+            <option value="Mobiliario comercial urbano">Mobiliario comercial urbano</option>
+            <option value="Modulo de venta">Módulo de venta</option>
+            <option value="Eventos ocasionales">Eventos ocasionales</option>
+            <option value="Unidades móviles de ventas">Unidades móviles de ventas</option>
+            <option value="Instalaciones sanitarias públicas.">Instalaciones sanitarias públicas</option>
+            <option value="Parque de diversiones itinerantes">Parque de diversiones itinerantes</option>
+            <option value="Infraestrcutura de telecomunicaciones">Infraestructura de telecomunicaciones</option>
+            <option value="Campamento de obra temporales">Campamento de obras temporales</option>
+            <option value="Valet parking">Valet parking</option>
+          </select>
+        </label>
+
+        <div id="nodoRow" class="full">
+          <label>Nodo Complementario
+            <span class="info-icon" tabindex="0">ⓘ<span class="tooltip-box">Este campo solo tiene efecto en el cálculo cuando la modalidad seleccionada es "Extensión comercial". Para las demás modalidades puede dejarlo en "No aplica".</span></span>
+            <select id="nodo">
+              <option value="Na">No aplica (Na)</option>
+              <option value="Pradera">Pradera</option>
+              <option value="Santa Mónica">Santa Mónica</option>
+              <option value="Japón">Japón</option>
+              <option value="Frailes">Frailes</option>
+              <option value="CAM">CAM</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="preexistenciaRow" style="display:none;" class="full">
+          <label>Preexistencia
+            <span class="info-icon" tabindex="0">ⓘ<span class="tooltip-box"><strong>Con preexistencia:</strong> seleccione esta opción si tanto su actividad económica como el establecimiento donde funciona ya existían antes del 23 de diciembre de 2025, fecha de entrada en vigencia del Decreto Municipal 595 de 2025.<br><br><strong>Sin preexistencia:</strong> seleccione esta opción si su actividad económica, su establecimiento o el aprovechamiento del espacio público iniciaron a partir del 23 de diciembre de 2025.</span></span>
+            <select id="preexistencia">
+              <option value="">— Seleccione una opción —</option>
+              <option value="Con preexistencia">Extensión comercial con preexistencia</option>
+              <option value="Sin preexistencia">Extensión comercial sin preexistencia</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="full">Tipo de Espacio
+          <span class="info-icon" tabindex="0">ⓘ<span class="tooltip-box">Seleccione el lugar donde se desarrollará el aprovechamiento del espacio público.</span></span>
+          <select id="tipoEspacio">
+            <option value="">— Seleccione tipo —</option>
+            <option value="Antejardines">Antejardines</option>
+            <option value="Andenes">Andenes</option>
+            <option value="Vias vehículares">Vías vehiculares</option>
+            <option value="Bulevares y vias peatonales">Bulevares y/o vías peatonales</option>
+            <option value="Plazas, parques, zonas duras y zonas verdes">Plazas, parques, zonas duras y zonas verdes</option>
+          </select>
+        </label>
+
+        <label class="full">Actividad Económica (Sección CIIU)
+          <span class="info-icon" tabindex="0">ⓘ<span class="tooltip-box">Seleccione la actividad económica que desarrolla su establecimiento de acuerdo con el Registro Mercantil o el RUT.</span></span>
+          <select id="seccion">
+            <option value="">— Seleccione sección —</option>
+            <option value="G">G – Comercio (al por mayor y menor; reparación vehículos)</option>
+            <option value="C">C – Industria (Industrias manufactureras)</option>
+            <option value="I">I – Alojamiento y comida</option>
+            <option value="F">F – Construcción</option>
+            <option value="H">H – Transporte y almacenamiento</option>
+            <option value="S">S – Otros servicios</option>
+            <option value="T">T – Todas las demás secciones del CIIU</option>
+          </select>
+        </label>
+
+        <label>Área Ocupada (m²)
+          <span class="info-icon" tabindex="0">ⓘ<span class="tooltip-box">Indique el área, en metros cuadrados (m²), que ocupará sobre el espacio público. Debe registrar únicamente el área autorizada o la que pretende solicitar.</span></span>
+          <input type="number" id="area" min="1" placeholder="Ej: 10" />
+        </label>
+
+        <div></div>
+
+        <div class="align-row">
+        <label>Fecha de Inicio
+          <span class="info-icon" tabindex="0">ⓘ<span class="tooltip-box">Periodo de Ocupación: seleccione la fecha de inicio y la fecha de finalización del aprovechamiento del espacio público. El sistema calculará automáticamente el número de días de ocupación.</span></span>
+          <input type="date" id="fechaInicio" onchange="onFechasChange()" />
+        </label>
+        <label>Fecha Final
+          <input type="date" id="fechaFin" onchange="onFechasChange()" />
+        </label>
+        </div>
+
+        <label>Días de Ocupación
+          <input type="text" id="diasOcup" readonly style="background:#f0f4ff;font-weight:700;color:#003f7d;" />
+        </label>
+
+        <div id="temporadaRow" style="display:none;">
+          <label>Temporada Promedio
+            <input type="text" id="temporadaVal" readonly style="background:#f0f4ff;font-weight:700;color:#003f7d;" />
+          </label>
+        </div>
+
+        <div id="licorRow" class="full">
+          <label>¿Incluye Consumo de Bebidas Alcohólicas?
+            <span class="info-icon" tabindex="0">ⓘ<span class="tooltip-box">Indique si el aprovechamiento autorizado incluye consumo de bebidas alcohólicas en el sitio. El recargo del 2% solo se aplica al cálculo cuando la modalidad seleccionada es "Extensión comercial".</span></span>
+            <div class="radio-group">
+              <label><input type="radio" name="licor" value="Si" /> Sí</label>
+              <label><input type="radio" name="licor" value="No" checked /> No</label>
+            </div>
+          </label>
+        </div>
+
+        <label>Incentivo por Pago Anticipado
+          <span class="info-icon" tabindex="0">ⓘ<span class="tooltip-box">Es un descuento otorgado a los usuarios que realizan el pago de la retribución económica de forma semestral o anual. Este incentivo no aplica para liquidaciones con períodos de ocupación mensuales o por días.</span></span>
+          <select id="incentivoPago">
+            <option value="Mensual">Mensual (0%)</option>
+            <option value="Semestral">Semestral (10%)</option>
+            <option value="Anual">Anual (20%)</option>
+          </select>
+        </label>
+
+        <label>Incentivo por Etapa de Implementación (IE)
+          <span class="info-icon" tabindex="0">ⓘ<span class="tooltip-box">Es un beneficio creado para facilitar la implementación progresiva del AEEP y promover la permanencia en la formalidad. El tramo "Año 4 y siguientes" solo aplica a quienes mantengan continuidad ininterrumpida y estén al día con sus obligaciones.</span></span>
+          <select id="incentivoGradual" onchange="onGradualChange()">
+            <option value="Año 1">Año 1 (20%)</option>
+            <option value="Año 2">Año 2 (15%)</option>
+            <option value="Año 3">Año 3 (10%)</option>
+            <option value="Año 4">Año 4 y siguientes (10%)</option>
+          </select>
+        </label>
+
+        <div id="continuidadRow" style="display:none;" class="full">
+          <label>¿Cumple los requisitos de continuidad para el Año 4 y siguientes?
+            <span class="info-icon" tabindex="0">ⓘ<span class="tooltip-box">Este requisito aplica a quienes, a partir del cuarto año de implementación del AEEP, continúan haciendo uso del aprovechamiento autorizado sin interrupciones y cumplen oportunamente con sus obligaciones. No otorga un descuento adicional: es la condición para acceder al 10% del tramo Año 4+.</span></span>
+            <div class="radio-group">
+              <label><input type="radio" name="continuidad" value="Si" /> Sí</label>
+              <label><input type="radio" name="continuidad" value="No" checked /> No</label>
+            </div>
+          </label>
+        </div>
+
+      </div>
+
+      <button type="button" class="btn-calcular" onclick="calcular()">🧮 Calcular Liquidación</button>
+      <button type="button" class="btn-nueva" onclick="confirmarNuevaLiquidacion()" style="display:none;">🔄 ¿Desea realizar otra liquidación?</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===== LIQUIDACIÓN ===== -->
+  <div class="card">
+    <div class="card-header"><span class="icon">📄</span> Formulario de Liquidación AEEP</div>
+    <div class="card-body">
+      <div id="resultado" class="empty">
+        <div class="empty-state">
+          <div class="big-icon">📊</div>
+          <p>Complete el formulario y haga clic en<br><strong>Calcular Liquidación</strong> para ver los resultados.</p>
+        </div>
+      </div>
+      <button class="btn-print" onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ===== DATOS DE REFERENCIA =====
+
+const CORM = 141426;
+(function() {
+  const cormInp = document.getElementById('valorCorm');
+  if (cormInp) cormInp.value = '$ ' + CORM.toLocaleString('es-CO');
+})();
+
+const ZONAS = {
+  4:765000, 5:692000, 6:715000, 7:755000, 8:415000, 9:920000,
+  10:860000, 11:675000, 12:2300000, 13:2900000, 14:10600, 15:345000,
+  16:703000, 17:1930000, 18:846000, 19:900000, 20:629000, 21:540000,
+  22:3000000, 23:760000, 24:850000, 25:450000, 26:820000, 27:960000,
+  28:1574000, 29:360000, 30:640000, 31:620000, 32:752000, 33:1463000,
+  34:950000, 35:1200000, 36:1117000, 37:1050000, 38:795000, 39:525000,
+  40:800000, 41:630000, 42:750000, 43:500000, 44:2200000, 45:1800000,
+  46:770000, 47:858000, 48:378000, 49:400000, 50:810000, 51:1070000,
+  52:2400000, 53:1600000, 54:928000, 55:1028000, 56:741000, 57:1113000,
+  58:660000, 59:652000, 60:340000, 61:490000, 62:122000, 63:255000,
+  64:380000, 65:230000, 66:177000, 67:392000, 68:358000, 69:275000,
+  70:288000, 71:310000, 72:332000, 73:342000, 74:432000, 75:227000,
+  76:254000, 77:150000, 78:325000, 79:250000, 80:195000, 81:243000,
+  82:286000, 83:224000, 84:272000, 85:258000, 86:130000, 87:385000,
+  88:190000, 89:792000, 90:267000, 91:270000, 92:238000, 93:274000,
+  94:353000, 95:120000, 96:152000, 97:420000, 98:350000, 99:80000,
+  100:700000, 101:252000
+};
+
+// POGE%, Impacto%, impacto label por modalidad (actualizado según Decreto modificatorio del 595/2025)
+const MODALIDADES = {
+  'Extensión comercial':                { poge: 0.003,  impacto: 0.20, impactoLabel: 'Bajo'  },
+  'Mobiliario comercial urbano':        { poge: 0.02,   impacto: 0.20, impactoLabel: 'Bajo'  },
+  'Modulo de venta':                    { poge: 0.01,   impacto: 0.30, impactoLabel: 'Medio' },
+  'Eventos ocasionales':                { poge: 0.03,   impacto: 0.50, impactoLabel: 'Alto'  },
+  'Unidades móviles de ventas':         { poge: 0.02,   impacto: 0.30, impactoLabel: 'Medio' },
+  'Instalaciones sanitarias públicas.': { poge: 0.045,  impacto: 0.30, impactoLabel: 'Medio' },
+  'Parque de diversiones itinerantes':  { poge: 0.025,  impacto: 0.50, impactoLabel: 'Alto'  },
+  'Infraestrcutura de telecomunicaciones':{ poge: 0.02, impacto: 0.20, impactoLabel: 'Bajo' },
+  'Campamento de obra temporales':      { poge: 0.045,  impacto: 0.50, impactoLabel: 'Alto'  },
+  'Valet parking':                      { poge: 0.015,  impacto: 0.50, impactoLabel: 'Alto'  }
+};
+
+// Extensión comercial: POGE% base según preexistencia (Parágrafo 2°, Art. 4)
+const POGE_EXTENSION_COMERCIAL = {
+  'Sin preexistencia': 0.003,
+  'Con preexistencia': 0.001
+};
+// Incremento por Nodo Complementario (0.2% normal / 0.1% con preexistencia)
+const NODO_INCREMENTO = {
+  'Sin preexistencia': 0.002,
+  'Con preexistencia': 0.001
+};
+
+// Modalidades donde la Temporada (TEM) NO aplica (siempre 0%) — Parágrafo 4°, Art. 4
+const MODALIDADES_SIN_TEMPORADA = [
+  'Extensión comercial', 'Modulo de venta', 'Unidades móviles de ventas', 'Mobiliario comercial urbano'
+];
+function aplicaTemporada(modalidad) {
+  return modalidad && !MODALIDADES_SIN_TEMPORADA.includes(modalidad);
+}
+
+// TE% por tipo de espacio (actualizado: Andenes / Bulevares y vías peatonales)
+const TIPO_ESPACIO = {
+  'Antejardines':                                     0.05,
+  'Andenes':                                          0.15,
+  'Vias vehículares':                                 0.32,
+  'Bulevares y vias peatonales':                       0.20,
+  'Plazas, parques, zonas duras y zonas verdes':      0.28
+};
+
+// UAE% por sección
+const SECCIONES = {
+  'G': 0.16, 'C': 0.16, 'I': 0.16, 'F': 0.16, 'H': 0.16, 'S': 0.16,
+  'T': 0.08
+};
+
+// Temporada por mes (1=Ene … 12=Dic)
+const TEMPORADA_MES = {
+  1:0.06, 2:0.06, 3:0.06, 4:0.06, 5:0.06, 6:0.06, 7:0.06,
+  8:0.30, 9:0.06, 10:0.30, 11:0.30, 12:0.30
+};
+const TEMPORADA_LABEL = {
+  1:'Baja',2:'Baja',3:'Baja',4:'Baja',5:'Baja',6:'Baja',7:'Baja',
+  8:'Alta',9:'Baja',10:'Alta',11:'Alta',12:'Alta'
+};
+
+// Incentivos
+const INCENTIVO_PAGO = { 'Mensual': 0, 'Semestral': 0.10, 'Anual': 0.20 };
+const INCENTIVO_GRADUAL = { 'Año 1': 0.20, 'Año 2': 0.15, 'Año 3': 0.10, 'Año 4': 0.10 };
+
+// ===== POBLAR ZONAS =====
+(function() {
+  const sel = document.getElementById('zona');
+  const sorted = Object.keys(ZONAS).map(Number).sort((a,b) => a-b);
+  sorted.forEach(z => {
+    const opt = document.createElement('option');
+    opt.value = z;
+    opt.textContent = `Zona ${z} – $${ZONAS[z].toLocaleString('es-CO')}`;
+    sel.appendChild(opt);
+  });
+})();
+
+// ===== EVENTO ZONA =====
+function onZonaChange() {
+  const z = parseInt(document.getElementById('zona').value);
+  const inp = document.getElementById('valorZona');
+  if (ZONAS[z]) {
+    inp.value = '$ ' + ZONAS[z].toLocaleString('es-CO');
+  } else {
+    inp.value = '';
+  }
+}
+
+// ===== EVENTO MODALIDAD =====
+function onModalidadChange() {
+  const m = document.getElementById('modalidad').value;
+
+  const preexistenciaRow = document.getElementById('preexistenciaRow');
+  preexistenciaRow.style.display = (m === 'Extensión comercial') ? 'block' : 'none';
+  if (m !== 'Extensión comercial') {
+    document.getElementById('preexistencia').value = '';
+  }
+
+  const temporadaRow = document.getElementById('temporadaRow');
+  temporadaRow.style.display = aplicaTemporada(m) ? 'block' : 'none';
+  if (!aplicaTemporada(m)) {
+    document.getElementById('temporadaVal').value = '';
+  }
+  onFechasChange();
+}
+
+// ===== EVENTO INCENTIVO POR ETAPA (IE) =====
+function onGradualChange() {
+  const g = document.getElementById('incentivoGradual').value;
+  document.getElementById('continuidadRow').style.display = (g === 'Año 4') ? 'block' : 'none';
+}
+
+// ===== EVENTO FECHAS =====
+function onFechasChange() {
+  const ini = document.getElementById('fechaInicio').value;
+  const fin = document.getElementById('fechaFin').value;
+  if (!ini || !fin) return;
+  const d1 = new Date(ini + 'T00:00:00');
+  const d2 = new Date(fin + 'T00:00:00');
+  const dias = Math.max(1, Math.round((d2 - d1) / 86400000) + 1);
+  document.getElementById('diasOcup').value = dias + ' días';
+
+  // Calcular temporada promedio si aplica
+  const m = document.getElementById('modalidad').value;
+  if (aplicaTemporada(m)) {
+    const mIni = d1.getMonth() + 1;
+    const mFin = d2.getMonth() + 1;
+    let rates = [];
+    for (let mn = mIni; mn <= mFin; mn++) {
+      rates.push(TEMPORADA_MES[mn]);
+    }
+    const avg = rates.reduce((a,b) => a+b, 0) / rates.length;
+    document.getElementById('temporadaVal').value = (avg * 100).toFixed(2) + '%';
+  }
+}
+
+// ===== FORMATO MONEDA =====
+function fmt(n) {
+  if (n === undefined || n === null || isNaN(n)) return '–';
+  return '$ ' + Math.round(n).toLocaleString('es-CO');
+}
+function fmtPct(n) {
+  return (n * 100).toFixed(2) + '%';
+}
+
+// ===== CALCULAR =====
+// ===== NUEVA LIQUIDACIÓN (reset) =====
+function confirmarNuevaLiquidacion() {
+  const ok = confirm('¿Desea realizar otra liquidación?\n\nEsta acción borrará todos los datos ingresados en el formulario.');
+  if (!ok) return;
+
+  document.getElementById('mainForm').reset();
+
+  // Recalcular estados dependientes tras el reset
+  onModalidadChange();
+  onGradualChange();
+
+  // Campos de solo lectura que se llenan por JS (no se restauran solos con reset())
+  document.getElementById('valorZona').value = '';
+  document.getElementById('diasOcup').value = '';
+  document.getElementById('temporadaVal').value = '';
+  document.getElementById('valorCorm').value = '$ ' + CORM.toLocaleString('es-CO');
+
+  // Ocultar resultado anterior
+  document.getElementById('resultado').innerHTML = `
+    <div class="empty-state">
+      <div class="big-icon">📊</div>
+      <p>Complete el formulario y haga clic en<br><strong>Calcular Liquidación</strong> para ver los resultados.</p>
+    </div>`;
+  document.getElementById('resultado').classList.add('empty');
+  document.querySelector('.btn-print').style.display = 'none';
+  document.querySelector('.btn-nueva').style.display = 'none';
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function calcular() {
+  // 1. Leer inputs
+  const zonaNum  = parseInt(document.getElementById('zona').value);
+  const modalidad = document.getElementById('modalidad').value;
+  const nodo     = document.getElementById('nodo').value;
+  const preexistencia = document.getElementById('preexistencia').value;
+  const teKey    = document.getElementById('tipoEspacio').value;
+  const secKey   = document.getElementById('seccion').value;
+  const area     = parseFloat(document.getElementById('area').value) || 0;
+  const fechaIni = document.getElementById('fechaInicio').value;
+  const fechaFin = document.getElementById('fechaFin').value;
+  const licor    = document.querySelector('input[name="licor"]:checked').value;
+  const pagoKey  = document.getElementById('incentivoPago').value;
+  const gradKey  = document.getElementById('incentivoGradual').value;
+  const contKey  = document.querySelector('input[name="continuidad"]:checked').value;
+
+  // Validar campos obligatorios
+  if (!zonaNum || !modalidad || !teKey || !secKey || area < 1 || !fechaIni || !fechaFin) {
+    alert('⚠️ Por favor complete todos los campos obligatorios:\nZona, Modalidad, Tipo de espacio, Sección económica, Área, Fechas.');
+    return;
+  }
+  if (modalidad === 'Extensión comercial' && !preexistencia) {
+    alert('⚠️ Por favor seleccione si la Extensión comercial es Con o Sin preexistencia.');
+    return;
+  }
+  if (gradKey === 'Año 4' && contKey !== 'Si') {
+    alert('⚠️ El tramo "Año 4 y siguientes" del Incentivo por Etapa de Implementación solo aplica si se cumplen los requisitos de continuidad. Por favor confirme la continuidad o seleccione otro tramo.');
+    return;
+  }
+  const d1 = new Date(fechaIni + 'T00:00:00');
+  const d2 = new Date(fechaFin + 'T00:00:00');
+  if (d2 < d1) { alert('La fecha final debe ser mayor o igual a la fecha inicial.'); return; }
+
+  // 2. Parámetros base
+  const VZHG = ZONAS[zonaNum];
+  const BS   = VZHG + CORM;
+  const dias = Math.max(1, Math.round((d2 - d1) / 86400000) + 1);
+
+  const mod = MODALIDADES[modalidad];
+  const impactoPct = mod.impacto;
+  const impactoLabel = mod.impactoLabel;
+
+  const tePct = TIPO_ESPACIO[teKey];
+  const uaePct = SECCIONES[secKey];
+
+  // POGE% base: para Extensión comercial depende de la preexistencia; el resto usa el valor fijo por modalidad
+  let pogeBasePct;
+  if (modalidad === 'Extensión comercial') {
+    pogeBasePct = POGE_EXTENSION_COMERCIAL[preexistencia];
+  } else {
+    pogeBasePct = mod.poge;
+  }
+
+  // Incremento por Nodo Complementario (solo Extensión comercial y ≠ Na)
+  let nodoIncrementoPct = 0;
+  if (modalidad === 'Extensión comercial' && nodo !== 'Na') {
+    nodoIncrementoPct = NODO_INCREMENTO[preexistencia];
+  }
+
+  const pogeTotalPct = pogeBasePct + nodoIncrementoPct;
+
+  // Temporada: no aplica para Extensión comercial, Módulo de venta, Unidades móviles y Mobiliario urbano
+  let temPct = 0;
+  if (aplicaTemporada(modalidad)) {
+    const mIni = d1.getMonth() + 1;
+    const mFin = d2.getMonth() + 1;
+    let rates = [];
+    for (let mn = mIni; mn <= mFin; mn++) {
+      if (TEMPORADA_MES[mn] !== undefined) rates.push(TEMPORADA_MES[mn]);
+    }
+    temPct = rates.length ? rates.reduce((a,b) => a+b, 0) / rates.length : 0;
+  }
+
+  // 3. CFE (Componente Físico-Espacial) / m² — CFE = (VZHFG+CORM) × POGE% × (1+TE%)
+  const pogeVal = BS * pogeTotalPct;
+  const CFE     = pogeVal * (1 + tePct);
+
+  // 4. CAE (Componente por Actividad Económica) / m² — CAE = CFE × (UAE% + IM% + TEM%)
+  const uaeVal   = CFE * uaePct;
+  const imVal    = CFE * impactoPct;
+  const temVal   = CFE * temPct;
+  const CAE      = uaeVal + imVal + temVal;
+
+  // 5. Totales — RAEEP = ((CFE+CAE)/30) × A × D − I
+  const retM2    = (CFE + CAE) / 30;
+  const valArea  = retM2 * Math.max(1, area);
+  const valDias  = valArea * dias;
+  // Recargo por bebidas alcohólicas: solo aplica a Extensión comercial (2%)
+  const licorVal = (modalidad === 'Extensión comercial') ? valDias * (licor === 'Si' ? 0.02 : 0) : 0;
+  const totalAEEP = valDias + licorVal;
+
+  // 6. Incentivos (I = IP + IE) — aplicados como descuento porcentual sobre la base
+  // NOTA: pendiente de validar con la Secretaría de Planeación si "I" en la fórmula del
+  // decreto debe restarse como % (interpretación usada aquí) o como valor absoluto.
+  const pagoPct  = INCENTIVO_PAGO[pagoKey];
+  const gradPct  = INCENTIVO_GRADUAL[gradKey];
+  const descPago = totalAEEP * pagoPct;
+  const descGrad = totalAEEP * gradPct;
+
+  const totalCobro = totalAEEP - descPago - descGrad;
+  const pagoAnual  = totalCobro / 12;
+
+  // 7. Renderizar resultados
+  const now = new Date();
+  const fmtDate = (d) => d.toLocaleDateString('es-CO', {year:'numeric', month:'long', day:'numeric'});
+
+  const nombre = document.getElementById('nombreSolicitante').value || '–';
+  const tipoId = document.getElementById('tipoId').value;
+  const numId  = document.getElementById('numId').value || '–';
+  const estab  = document.getElementById('nombreEstablec').value || '–';
+  const placa  = document.getElementById('placa').value || '–';
+  const dir    = document.getElementById('direccion').value || '–';
+  const brr    = document.getElementById('barrio').value || '–';
+  const numSol = document.getElementById('numSolicitud').value || '–';
+  const fReg   = document.getElementById('fechaRegistro').value
+                   ? new Date(document.getElementById('fechaRegistro').value + 'T00:00:00').toLocaleDateString('es-CO') : '–';
+
+  // Cálculo temporada - texto legible
+  let temText = 'No aplica';
+  if (aplicaTemporada(modalidad)) {
+    const mIni = d1.getMonth() + 1;
+    const mFin = d2.getMonth() + 1;
+    let parts = [];
+    for (let mn = mIni; mn <= mFin; mn++) {
+      parts.push(`Mes ${mn}: ${TEMPORADA_LABEL[mn]} (${(TEMPORADA_MES[mn]*100).toFixed(0)}%)`);
+    }
+    temText = `Promedio: ${fmtPct(temPct)} | ${parts.join(', ')}`;
+  }
+
+  const html = `
+    <!-- Encabezado liquidación -->
+    <div style="border:2px solid #003f7d;border-radius:8px;padding:14px 18px;margin-bottom:16px;background:#f5f8ff;">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+        <div>
+          <div style="font-size:16px;font-weight:900;color:#003f7d;">LIQUIDACIÓN – APROVECHAMIENTO DEL ESPACIO PÚBLICO</div>
+          <div style="font-size:12px;color:#666;margin-top:4px;">Retribución Económica AEEP · Alcaldía de Dosquebradas · Vigencia 2026</div>
+        </div>
+        <div style="text-align:left;font-size:12px;color:#555;">
+          <div><strong>N° Solicitud:</strong> ${numSol}</div>
+          <div><strong>Fecha:</strong> ${fmtDate(now)}</div>
+          <div><strong>Registro:</strong> ${fReg}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Datos del solicitante -->
+    <div class="liq-section">
+      <div class="liq-section-title">Datos del Solicitante</div>
+      <table class="liq-table">
+        <tr><td>Nombre / Razón Social</td><td>${nombre}</td></tr>
+        <tr><td>${tipoId}</td><td>${numId}</td></tr>
+        <tr><td>Establecimiento</td><td>${estab}</td></tr>
+        <tr><td>Placa / Matrícula</td><td>${placa}</td></tr>
+        <tr><td>Dirección</td><td>${dir}</td></tr>
+        <tr><td>Barrio</td><td>${brr}</td></tr>
+      </table>
+    </div>
+
+    <!-- Parámetros -->
+    <div class="liq-section">
+      <div class="liq-section-title">Parámetros del Aprovechamiento</div>
+      <table class="liq-table">
+        <tr><td>Zona Homogénea Geoeconómica</td><td>Zona ${zonaNum}</td></tr>
+        <tr><td>Modalidad de Gestión Espacial</td><td>${modalidad}</td></tr>
+        ${modalidad === 'Extensión comercial' ? `<tr><td>Nodo Complementario</td><td>${nodo}</td></tr>` : ''}
+        ${modalidad === 'Extensión comercial' ? `<tr><td>Preexistencia</td><td>${preexistencia}</td></tr>` : ''}
+        <tr><td>Tipo de Espacio</td><td>${teKey}</td></tr>
+        <tr><td>Actividad Económica (Sección CIIU)</td><td>${secKey} – ${getSeccionDesc(secKey)}</td></tr>
+        <tr><td>Nivel de Impacto</td><td><span class="chip chip-${impactoLabel==='Alto'?'red':impactoLabel==='Medio'?'blue':'green'}">${impactoLabel}</span></td></tr>
+        <tr><td>Área Ocupada</td><td>${area} m²</td></tr>
+        <tr><td>Periodo de Ocupación</td><td>${fmtDate(d1)} – ${fmtDate(d2)}</td></tr>
+        <tr><td>Días de Ocupación (T)</td><td>${dias} días</td></tr>
+        <tr><td>Temporada</td><td>${temText}</td></tr>
+        <tr><td>Bebidas Alcohólicas</td><td>${modalidad === 'Extensión comercial' ? (licor === 'Si' ? '<span class="chip chip-red">Sí (+2%)</span>' : '<span class="chip chip-green">No</span>') : '<span class="chip chip-blue">No aplica</span>'}</td></tr>
+      </table>
+    </div>
+
+    <!-- Cálculo CFE -->
+    <div class="liq-section">
+      <div class="liq-section-title">A. Componente Físico-Espacial (CFE) – por m²/mes</div>
+      <table class="liq-table">
+        <tr><td>Valor Zona Homogénea (VZHFG)</td><td class="abbr">VZHFG</td><td>${fmt(VZHG)}</td></tr>
+        <tr><td>Costo de Reposición y Mantenimiento</td><td class="abbr">CORM</td><td>${fmt(CORM)}</td></tr>
+        <tr class="liq-subtotal"><td>Base de Liquidación (VZHFG + CORM)</td><td class="abbr">BS</td><td>${fmt(BS)}</td></tr>
+        <tr><td>Porcentaje Gestión Espacial base</td><td class="abbr">POGE</td><td>${fmtPct(pogeBasePct)}</td></tr>
+        ${nodoIncrementoPct > 0 ? `<tr><td>Incremento Nodo Complementario</td><td class="abbr">Nodo</td><td>${fmtPct(nodoIncrementoPct)}</td></tr>` : ''}
+        <tr class="liq-subtotal"><td>POGE Total (base + Nodo)</td><td class="abbr">POGE</td><td>${fmtPct(pogeTotalPct)}</td></tr>
+        <tr><td>Valor POGE (BS × POGE% Total)</td><td class="abbr"></td><td>${fmt(pogeVal)}</td></tr>
+        <tr><td>Porcentaje Tipo de Espacio</td><td class="abbr">TE</td><td>${fmtPct(tePct)}</td></tr>
+        <tr class="liq-subtotal"><td>CFE Total (POGE_val × (1 + TE%))</td><td class="abbr">CFE</td><td>${fmt(CFE)}</td></tr>
+      </table>
+    </div>
+
+    <!-- Cálculo CAE -->
+    <div class="liq-section">
+      <div class="liq-section-title">B. Componente por Actividad Económica (CAE) – por m²/mes</div>
+      <table class="liq-table">
+        <tr><td>Usos Activos Económicos (UAE%)</td><td class="abbr">UAE</td><td>${fmtPct(uaePct)}</td></tr>
+        <tr><td>Valor UAE (CFE × UAE%)</td><td class="abbr"></td><td>${fmt(uaeVal)}</td></tr>
+        <tr><td>Impacto – ${impactoLabel}</td><td class="abbr">IM</td><td>${fmtPct(impactoPct)}</td></tr>
+        <tr><td>Valor Impacto (CFE × IM%)</td><td class="abbr"></td><td>${fmt(imVal)}</td></tr>
+        <tr><td>Temporada (TEM%)</td><td class="abbr">TEM</td><td>${fmtPct(temPct)}</td></tr>
+        ${temPct > 0 ? `<tr><td>Valor Temporada (CFE × TEM%)</td><td class="abbr"></td><td>${fmt(temVal)}</td></tr>` : ''}
+        <tr class="liq-subtotal"><td>CAE Total (UAE + IM + TEM)</td><td class="abbr">CAE</td><td>${fmt(CAE)}</td></tr>
+      </table>
+    </div>
+
+    <!-- Cálculo total -->
+    <div class="liq-section">
+      <div class="liq-section-title">C. Cálculo de la Retribución</div>
+      <table class="liq-table">
+        <tr><td>Retribución por m² (CFE + CAE) / 30</td><td class="abbr">R/m²</td><td>${fmt(retM2)}</td></tr>
+        <tr><td>Área Ocupada</td><td class="abbr">A</td><td>${area} m²</td></tr>
+        <tr><td>Valor Total Área (R/m² × A)</td><td class="abbr"></td><td>${fmt(valArea)}</td></tr>
+        <tr><td>Días de Ocupación</td><td class="abbr">D</td><td>${dias} días</td></tr>
+        <tr><td>Valor Parcial Días (Val_Área × D)</td><td class="abbr"></td><td>${fmt(valDias)}</td></tr>
+        ${licorVal > 0 ? `<tr><td>Recargo Bebidas Alcohólicas (+2%, solo Extensión comercial)</td><td class="abbr"></td><td>${fmt(licorVal)}</td></tr>` : ''}
+        <tr class="liq-subtotal"><td>Total AEEP Bruto</td><td class="abbr"></td><td>${fmt(totalAEEP)}</td></tr>
+      </table>
+    </div>
+
+    <!-- Incentivos -->
+    <div class="liq-section">
+      <div class="liq-section-title">D. Incentivos (I = IP + IE)</div>
+      <table class="liq-table">
+        <tr class="liq-discount"><td>Incentivo por Pago Anticipado (IP – ${pagoKey} – ${fmtPct(pagoPct)})</td><td class="abbr">IP</td><td>– ${fmt(descPago)}</td></tr>
+        <tr class="liq-discount"><td>Incentivo por Etapa de Implementación (IE – ${gradKey} – ${fmtPct(gradPct)})</td><td class="abbr">IE</td><td>– ${fmt(descGrad)}</td></tr>
+        <tr><td>Total Incentivos (I)</td><td class="abbr"></td><td style="font-weight:700;color:#c0392b;">– ${fmt(descPago+descGrad)}</td></tr>
+      </table>
+      <div style="font-size:10.5px;color:#999;font-style:italic;padding:6px 12px 0;">
+        * El Decreto modificatorio establece "RAEEP = (...) − I" donde I es una reducción porcentual.
+        Aquí se aplica como descuento porcentual sobre la base (equivalente a × (1 − I)), pendiente de
+        confirmación por parte de la Secretaría de Planeación.
+      </div>
+    </div>
+
+    <!-- Resultado final -->
+    <div class="liq-section">
+      <div class="liq-section-title">E. Valor a Pagar</div>
+      <table class="liq-table">
+        <tr class="liq-highlight"><td colspan="2"><strong>TOTAL COBRO AEEP (Después de incentivos)</strong></td><td>${fmt(totalCobro)}</td></tr>
+        <tr style="background:#f0f8f4;"><td colspan="2">Pago mensual estimado</td><td style="font-weight:700;color:#007832;">${fmt(pagoAnual)}</td></tr>
+      </table>
+    </div>
+
+    <div style="font-size:11px;color:#999;border-top:1px solid #eee;padding-top:10px;margin-top:10px;text-align:center;">
+      Fórmula: RAEEP = ((CFE + CAE) / 30) × A × D − I · CFE = (VZHFG+CORM) × POGE% × (1+TE%) · CAE = CFE × (UAE%+IM%+TEM%)<br/>
+      Generado el ${fmtDate(now)} · Sistema de Liquidación AEEP – Alcaldía de Dosquebradas · Secretaría de Planeación
+    </div>
+
+    <div class="firma-watermark">
+      ESTA LIQUIDACIÓN NO TIENE NINGUNA VALIDEZ SIN LA FIRMA DEL FUNCIONARIO AUTORIZADO
+    </div>
+  `;
+
+  document.getElementById('resultado').innerHTML = html;
+  document.getElementById('resultado').classList.remove('empty');
+  // Mostrar botones de imprimir y nueva liquidación
+  document.querySelector('.btn-print').style.display = 'block';
+  document.querySelector('.btn-nueva').style.display = 'block';
+
+  // Scroll al resultado en móvil
+  document.querySelector('.card:last-child').scrollIntoView({behavior:'smooth'});
+}
+
+function getSeccionDesc(key) {
+  const map = {
+    'G':'Comercio', 'C':'Industria', 'I':'Alojamiento y comida',
+    'F':'Construcción', 'H':'Transporte', 'S':'Otros servicios',
+    'T':'Todas las demás secciones del CIIU'
+  };
+  return map[key] || key;
+}
+
+// Inicializar fecha de registro con hoy
+document.getElementById('fechaRegistro').valueAsDate = new Date();
+</script>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-address">
+      <strong>Teléfono</strong> (+57) 606 351 5333 ext 207.<br>
+      Av. Simón Bolívar No 36-44 Centro Administrativo Municipal CAM
+    </div>
+    <div class="footer-version">
+      Versión: 01<br>
+      Vigencia: 11/2024
+    </div>
+    <div class="footer-social">
+      <div class="footer-social-icons">
+        <!-- Facebook -->
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#1877f2"><path d="M22 12A10 10 0 1 0 10.4 21.9V15H8v-3h2.4v-2c0-2.4 1.4-3.7 3.6-3.7 1 0 2.1.2 2.1.2v2.3h-1.2c-1.2 0-1.6.7-1.6 1.5V12H16l-.5 3h-2.6v6.9A10 10 0 0 0 22 12z"/></svg>
+        <!-- TikTok -->
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#010101"><path d="M19.6 3a4.2 4.2 0 0 1-4.2-4.2h-3v13.4a2.5 2.5 0 1 1-2.5-2.5c.2 0 .5 0 .7.1V6.5a6 6 0 1 0 5.3 5.9V9.1a7.5 7.5 0 0 0 4.4 1.4V7a4.2 4.2 0 0 1-0.7 0z"/></svg>
+        <!-- Instagram -->
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="url(#ig)"><defs><linearGradient id="ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#f09433"/><stop offset="25%" stop-color="#e6683c"/><stop offset="50%" stop-color="#dc2743"/><stop offset="75%" stop-color="#cc2366"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.6 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.8-.1C3.7 21.6 2.2 20 2.1 16.8 2 15.6 2 15.2 2 12s0-3.6.1-4.8C2.2 3.9 3.7 2.3 7.2 2.3c1.2-.1 1.6-.1 4.8-.1zM12 7a5 5 0 1 0 0 10A5 5 0 0 0 12 7zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.2 5.8a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg>
+        <!-- X (Twitter) -->
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#000"><path d="M18.2 2h3.4l-7.4 8.5L23 22h-6.8l-5.4-7-6.2 7H1.3l7.9-9L1 2h7l4.9 6.5L18.2 2zm-1.2 18h1.9L7.2 4H5.1L17 20z"/></svg>
+      </div>
+      alcaldia_dosquebradas<br>
+      <a href="https://www.dosquebradas.gov.co" target="_blank" style="color:#00913f;text-decoration:none;">www.dosquebradas.gov.co</a>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <div class="footer-bar-green"></div>
+    <div class="footer-bar-yellow"></div>
+  </div>
+</footer>
+
+</body>
+</html>
